@@ -26,7 +26,11 @@ func isLyricsfile(data []byte) bool {
 	}
 	pairs := doc.Content[0].Content
 	for i := 0; i < len(pairs); i += 2 {
-		if key := pairs[i].Value; key == "lines" || key == "plain" {
+		key := pairs[i]
+		if key.Kind == yaml.AliasNode {
+			key = key.Alias
+		}
+		if key.Value == "lines" || key.Value == "plain" {
 			return true
 		}
 	}

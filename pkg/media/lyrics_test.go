@@ -92,12 +92,14 @@ func TestLyricsSidecarQuotedKeys(t *testing.T) {
 
 func TestIsLyricsfile(t *testing.T) {
 	for content, want := range map[string]bool{
-		"  plain: Hello":         true,
-		"{plain: Hello}":         true,
-		"notes: |\n  plain: x\n": false,
-		"meta: {lines: []}":      false,
-		"- plain: Hello":         false,
-		"plain: [unclosed":       false,
+		"meta: &plain title\n*plain: Hello": false,
+		"meta: &k plain\n*k : Hello":        true,
+		"  plain: Hello":                    true,
+		"{plain: Hello}":                    true,
+		"notes: |\n  plain: x\n":            false,
+		"meta: {lines: []}":                 false,
+		"- plain: Hello":                    false,
+		"plain: [unclosed":                  false,
 	} {
 		require.Equal(t, want, isLyricsfile([]byte(content)), content)
 	}
